@@ -1,0 +1,8 @@
+{$QW_DOMAIN} {
+	handle /wecom/callback {
+		reverse_proxy app:8765
+	}
+	handle {
+		respond 404
+	}
+}

@@ -1,0 +1,10 @@
+Flask>=3.1,<4
+waitress>=3,<4
+cryptography>=45
+defusedxml>=0.7
+requests>=2.32,<3
+qrcode[pil]>=8,<9
+pypdf>=6
+python-docx>=1.2,<2
+openpyxl>=3.1,<4
+tzdata

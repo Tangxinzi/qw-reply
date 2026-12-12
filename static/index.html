@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/static/avatar.webp">
+  <title>自动回复配置 · 企微智答</title>
+  <link rel="stylesheet" href="/static/base.css">
+  <link rel="stylesheet" href="/static/console.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" /></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+  <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+  <path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol>
+<symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+  <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></symbol>
+<symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4" />
+  <path d="M10 8h4" />
+  <path d="M14 21v-3a2 2 0 0 0-4 0v3" />
+  <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" />
+  <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" /></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" />
+  <path d="m14 7 3 3" />
+  <path d="M5 6v4" />
+  <path d="M19 14v4" />
+  <path d="M10 2v2" />
+  <path d="M7 8H3" />
+  <path d="M21 16h-4" />
+  <path d="M11 3H9" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-plug-zap" viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" />
+  <path d="m2 22 3-3" />
+  <path d="M7.5 13.5 10 11" />
+  <path d="M10.5 16.5 13 14" />
+  <path d="m18 3-4 4h6l-4 4" /></symbol>
+<symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" />
+  <rect width="5" height="5" x="16" y="3" rx="1" />
+  <rect width="5" height="5" x="3" y="16" rx="1" />
+  <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+  <path d="M21 21v.01" />
+  <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+  <path d="M3 12h.01" />
+  <path d="M12 3h.01" />
+  <path d="M12 16v.01" />
+  <path d="M16 12h1" />
+  <path d="M21 12v.01" />
+  <path d="M12 21v-1" /></symbol>
+<symbol id="i-settings-2" viewBox="0 0 24 24"><path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" /></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" /></symbol>
+<symbol id="i-files" viewBox="0 0 24 24"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+  <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" />
+  <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="M12 5v14" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-user-round-check" viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 13.292-6" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="m16 19 2 2 4-4" /></symbol>
+<symbol id="i-chart-no-axes-combined" viewBox="0 0 24 24"><path d="M12 16v5" />
+  <path d="M16 14.639V21" />
+  <path d="M20 10.656V21" />
+  <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" />
+  <path d="M4 18.463V21" />
+  <path d="M8 14.656V21" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" />
+  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+  <path d="m2 2 20 20" /></symbol>
+  </svg>
+  <header class="rail">
+    <div class="brand row"><span aria-hidden="true" class="logo"><i></i></span>企微智答</div>
+    <nav aria-label="控制台">
+      <button data-page="setup" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-sliders-horizontal"></use></svg>回复配置</button>
+      <button data-page="library"><svg class="icon" aria-hidden="true"><use href="#i-files"></use></svg>知识库</button>
+      <button data-page="customers"><svg class="icon" aria-hidden="true"><use href="#i-messages-square"></use></svg>客户会话</button>
+      <button data-page="stats"><svg class="icon" aria-hidden="true"><use href="#i-chart-no-axes-combined"></use></svg>数据统计</button>
+    </nav>
+    <div class="rail-tools">
+      <button class="help-btn" data-guide="intro" aria-label="接入指南"><svg class="icon" aria-hidden="true"><use href="#i-book-open"></use></svg><span>接入指南</span></button>
+      <button class="statusLink" id="serviceStatus" title="查看服务状态" aria-haspopup="dialog">
+        <span class="row"><i></i><span id="serviceText">检查连接</span></span>
+        <span class="capacity" id="headCapacity" hidden></span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap" id="setup">
+    <div class="toolbar line">
+      <div class="page-title row">
+        <h1>自动回复配置</h1>
+        <div class="status row" role="status"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg><span id="state">正在读取</span></div>
+      </div>
+      <a class="jump" href="#preview"><svg class="icon" aria-hidden="true"><use href="#i-messages-square"></use></svg>对话预览</a>
+      <div class="actions row">
+        <label class="switch row" title="保存后控制微信客服正式回复">
+          正式回复
+          <input type="checkbox" role="switch" id="enabled" form="settings" name="enabled">
+        </label>
+        <button class="btn" id="reset" aria-label="重置配置" title="重置配置"><svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"></use></svg><span>重置</span></button>
+        <button class="btn primary" id="save"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg>保存配置</button>
+      </div>
+    </div>
+    <div class="layout">
+      <form id="settings" class="card" autocomplete="off" novalidate>
+        <div role="tablist" aria-label="配置项目" class="tabs">
+          <button type="button" class="tab" role="tab" id="tab-wecom" aria-controls="wecom" aria-selected="true">企业微信</button>
+          <button type="button" class="tab" role="tab" id="tab-ai" aria-controls="ai" aria-selected="false" tabindex="-1">AI 配置</button>
+          <button type="button" class="tab" role="tab" id="tab-company" aria-controls="company" aria-selected="false" tabindex="-1">公司信息</button>
+          <button type="button" class="tab" role="tab" id="tab-rules" aria-controls="rules" aria-selected="false" tabindex="-1">回复规则</button>
+        </div>
+        <div class="panel" id="wecom" role="tabpanel" aria-labelledby="tab-wecom">
+          <section class="section">
+            <div class="section-title line">
+              <h2>应用凭证</h2>
+              <button type="button" class="subtle-action" data-guide="credentials"><svg class="icon" aria-hidden="true"><use href="#i-circle-help"></use></svg>如何获取</button>
+            </div>
+            <div class="fields">
+              <div>
+                <div class="label"><label class="needed" for="corpId">企业 ID <span>CorpID</span></label></div>
+                <input name="corpId" id="corpId" placeholder="请输入企业 ID" maxlength="128" spellcheck="false">
+              </div>
+              <div>
+                <div class="label"><label class="needed" for="secret">应用密钥 <span>Secret</span></label></div>
+                <div class="control">
+                  <input type="password" id="secret" placeholder="请输入应用密钥" autocomplete="new-password" spellcheck="false">
+                  <button type="button" class="icon-btn reveal" aria-label="显示应用密钥"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+                </div>
+              </div>
+              <div class="full">
+                <div class="label"><label class="needed" for="kfId">客服账号 ID <span>OpenKfId</span></label></div>
+                <div class="account-field">
+                  <input name="kfId" id="kfId" placeholder="填写或选择账号 ID" maxlength="128" spellcheck="false">
+                  <button type="button" class="btn" id="testWx"><svg class="icon" aria-hidden="true"><use href="#i-plug-zap"></use></svg>连接并获取账号</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="section">
+            <div class="section-title line">
+              <h2>消息回调</h2>
+              <button type="button" class="subtle-action" id="generate"><svg class="icon" aria-hidden="true"><use href="#i-wand-sparkles"></use></svg>生成回调密钥</button>
+            </div>
+            <div class="fields">
+              <div class="full">
+                <div class="label">
+                  <label class="needed" for="callback">回调地址 <span>URL</span></label>
+                  <button type="button" class="tip" aria-label="回调地址说明" data-tip="部署服务端后，将可从公网访问的消息接收地址填写在这里和企业微信后台。该地址需要响应平台验证。"><svg class="icon" aria-hidden="true"><use href="#i-circle-help"></use></svg></button>
+                </div>
+                <div class="control">
+                  <input name="callback" id="callback" type="url" placeholder="https://example.com/wecom/callback" maxlength="1024" spellcheck="false">
+                  <button type="button" class="icon-btn" id="copyUrl" aria-label="复制回调地址" title="复制回调地址"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+                </div>
+              </div>
+              <div>
+                <div class="label">
+                  <label class="needed" for="token">Token</label>
+                  <button type="button" class="tip" aria-label="Token 说明" data-tip="用于验证回调消息的签名。需与企业微信后台设置的 Token 一致，使用 3 至 32 位英文字母或数字。"><svg class="icon" aria-hidden="true"><use href="#i-circle-help"></use></svg></button>
+                </div>
+                <div class="control">
+                  <input type="password" id="token" placeholder="请输入 Token" autocomplete="new-password" spellcheck="false">
+                  <button type="button" class="icon-btn reveal" aria-label="显示 Token"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+                </div>
+              </div>
+              <div>
+                <div class="label">
+                  <label class="needed" for="aesKey">EncodingAESKey</label>
+                  <button type="button" class="tip" aria-label="EncodingAESKey 说明" data-tip="回调消息的加解密密钥，长度为 43 位。请与企业微信后台配置保持一致。"><svg class="icon" aria-hidden="true"><use href="#i-circle-help"></use></svg></button>
+                </div>
+                <div class="control">
+                  <input type="password" id="aesKey" placeholder="43 位加密密钥" autocomplete="new-password" spellcheck="false">
+                  <button type="button" class="icon-btn reveal" aria-label="显示加密密钥"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="panel" id="ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+          <section class="section">
+            <div class="section-title line"><h2>模型接入</h2><button type="button" class="subtle-action" data-guide="models"><svg class="icon" aria-hidden="true"><use href="#i-circle-help"></use></svg>配置说明</button></div>
+            <div class="fields">
+              <div>
+                <div class="label"><label for="provider">模型服务商</label></div>
+                <select name="provider" id="provider">
+                  <option value="openai">OpenAI</option>
+                  <option value="deepseek">DeepSeek</option>
+                  <option value="qwen">通义千问</option>
+                  <option value="custom">自定义（OpenAI 兼容）</option>
+                </select>
+              </div>
+              <div>
+                <div class="label"><label class="needed" for="model">模型名称 <span>Model</span></label></div>
+                <input name="model" id="model" placeholder="请输入模型名称" value="gpt-4o-mini" maxlength="128" spellcheck="false">
+              </div>
+              <div class="full">
+                <div class="label"><label class="needed" for="baseUrl">接口地址 <span>Base URL</span></label></div>
+                <input name="baseUrl" id="baseUrl" type="url" placeholder="https://api.example.com/v1" value="https://api.openai.com/v1" maxlength="1024" spellcheck="false">
+              </div>
+              <div class="full">
+                <div class="label"><label class="needed" for="apiKey">接口密钥 <span>API Key</span></label></div>
+                <div class="control">
+                  <input type="password" id="apiKey" autocomplete="new-password" placeholder="请输入模型服务商提供的 API Key" spellcheck="false">
+                  <button type="button" class="icon-btn reveal" aria-label="显示 API Key"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="section">
+            <div class="section-title line"><h2>系统提示词</h2><button type="button" class="subtle-action" id="resetPrompt"><svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"></use></svg>恢复默认</button></div>
+            <textarea name="prompt" id="prompt" aria-label="系统提示词" rows="5" maxlength="5000" placeholder="描述 AI 客服的角色、语气和回复要求">你是公司的在线客服小智。请根据公司资料，用简洁、亲切的中文回答客户的问题。
+如果信息不足，先询问客户的具体需求。不要编造价格、库存或服务承诺。遇到投诉或客户要求人工处理时，引导客户转人工。</textarea>
+          </section>
+        </div>
+        <div class="panel" id="company" role="tabpanel" aria-labelledby="tab-company" hidden>
+          <section class="section">
+            <div class="section-title line"><h2>公司资料</h2></div>
+            <div class="fields">
+              <div>
+                <div class="label"><label for="companyName">公司名称</label></div>
+                <input id="companyName" name="companyName"  maxlength="100" placeholder="请输入公司名称">
+              </div>
+              <div>
+                <div class="label"><label for="industry">所属行业</label></div>
+                <input id="industry" name="industry"  maxlength="80" placeholder="如软件服务">
+              </div>
+              <div class="full">
+                <div class="label"><label for="business">主营业务</label></div>
+                <textarea id="business" name="business" rows="3" maxlength="1500" placeholder="介绍公司提供的主要产品和服务"></textarea>
+              </div>
+            </div>
+          </section>
+          <section class="section">
+            <div class="section-title line"><h2>服务信息</h2></div>
+            <div class="fields">
+              <div>
+                <div class="label"><label for="hours">营业时间</label></div>
+                <input id="hours" name="hours"  maxlength="150" placeholder="如每天 09:00–18:00">
+              </div>
+              <div>
+                <div class="label"><label for="contact">联系方式</label></div>
+                <input id="contact" name="contact"  maxlength="200" placeholder="客服电话或邮箱">
+              </div>
+              <div class="full">
+                <div class="label"><label for="address">公司地址</label></div>
+                <input id="address" name="address" placeholder="请输入公司地址" maxlength="250">
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="panel" id="rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+          <section class="section">
+            <div class="section-title line"><h2>自动回复内容</h2></div>
+            <div class="fields">
+              <div class="full">
+                <div class="label"><label for="welcome">首次咨询欢迎语</label></div>
+                <textarea id="welcome" name="welcome" maxlength="500" rows="2" placeholder="客户进入会话时发送，留空则不发送">您好！我是智能客服小智 👋
+请问有什么可以帮您？</textarea>
+              </div>
+              <div class="full">
+                <div class="label"><label for="fallback">无法回答时的回复</label></div>
+                <textarea id="fallback" name="fallback" maxlength="500" rows="2" placeholder="输入无法回答时的提示语">这个问题需要进一步确认，您可以补充一下具体需求，或回复「转人工」联系同事。</textarea>
+              </div>
+            </div>
+          </section>
+          <section class="section">
+            <div class="section-title line"><h2>转人工设置</h2></div>
+            <div class="fields">
+              <div class="full">
+                <div class="label"><label for="keywords">触发关键词</label><span class="hint">用逗号分隔</span></div>
+                <input id="keywords" name="keywords" maxlength="240" value="人工，投诉，找客服" placeholder="留空则不触发转人工提示">
+              </div>
+              <div class="full">
+                <div class="label"><label for="handoff">转人工提示语</label></div>
+                <textarea id="handoff" name="handoff" maxlength="500" rows="2" placeholder="输入转人工时的回复">好的，请稍候，我帮您联系人工客服。您也可以先留言描述一下需要解决的问题。</textarea>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="extra row" id="aiActions" hidden>
+          <button type="button" class="btn" id="testAI"><svg class="icon" aria-hidden="true"><use href="#i-plug-zap"></use></svg>测试 AI 连接</button>
+          <button type="button" class="btn" id="showModel"><svg class="icon" aria-hidden="true"><use href="#i-settings-2"></use></svg>模型参数与费用</button>
+        </div>
+        <div class="extra row" id="ruleActions" hidden>
+          <label class="row" for="workers">并发接待人数
+            <input type="number" id="workers" name="workers" min="1" max="32" step="1" aria-label="并发接待人数">
+            <span class="hint">1–32 人</span>
+          </label>
+          <button type="button" class="btn" id="showPolicy"><svg class="icon" aria-hidden="true"><use href="#i-settings-2"></use></svg>接待时间与回复策略</button>
+        </div>
+        <div class="form-foot line">
+          <div class="note row"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg><p id="note">密钥加密保存在服务端</p></div>
+          <button type="button" id="getQR" class="subtle-action"><svg class="icon" aria-hidden="true"><use href="#i-qr-code"></use></svg>获取客服码</button>
+        </div>
+      </form>
+      <aside class="preview card" id="preview" aria-label="对话预览" tabindex="-1">
+        <div class="preview-top">
+          <div class="line">
+            <h2>对话预览</h2>
+            <button class="icon-btn" id="restart" aria-label="重新开始对话" title="重新开始对话" aria-label="重新开始对话"><svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"></use></svg></button>
+          </div>
+          <a class="jump" href="#setup">返回配置</a>
+          <div class="mode-switch" role="group" aria-label="预览模式"><button aria-pressed="true" id="mockMode">本地模拟</button><button aria-pressed="false" id="trialMode">AI 试聊</button></div>
+          <div class="art" aria-hidden="true">
+            <span class="star a"></span><span class="star b"></span><span class="star c"></span>
+            <img alt="" src="/static/bot.webp">
+          </div>
+        </div>
+        <div class="conversation" role="log" aria-label="模拟聊天记录" aria-live="polite" tabindex="0"></div>
+        <div class="preview-bottom">
+          <div id="sourceHint" class="hint" hidden></div>
+          <div class="row questions">
+            <button type="button" data-question="你们提供哪些服务？">服务介绍</button>
+            <button type="button" data-question="怎么联系你们？">联系方式</button>
+            <button type="button" data-question="转人工">转人工</button>
+          </div>
+          <form class="compose row" id="composer" autocomplete="off">
+            <input type="text" id="message" aria-label="客户消息" placeholder="输入消息，模拟客户提问…" maxlength="500">
+            <button type="submit" aria-label="发送消息" class="btn primary send"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </main>
+<main class="wrap" id="library" hidden>
+  <div class="toolbar line"><h1>知识库</h1>
+    <div class="row"><button class="btn" id="import"><svg class="icon" aria-hidden="true"><use href="#i-files"></use></svg>导入文件</button><button class="btn primary" id="addDoc"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建条目</button></div>
+  </div>
+  <div class="card box">
+    <div class="line filters"><div class="row"><select id="category" aria-label="筛选分类"></select>
+      <input type="search" id="docFilter" placeholder="搜索标题或摘要" aria-label="搜索知识库"></div>
+      <span class="hint" id="docCount"></span>
+    </div>
+    <div class="hint desc">保存后即可用于试聊和正式回复。支持 PDF、DOCX、XLSX、TXT、MD、CSV，单个文件最多 8 MB。</div>
+    <div id="docs"></div>
+  </div>
+</main>
+<main class="wrap" id="customers" hidden>
+  <div class="toolbar line"><div class="page-title row"><h1>客户会话</h1><span class="hint" id="lastCustomer"></span></div>
+    <button id="refreshUsers" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"></use></svg>刷新</button>
+  </div>
+  <div class="desk card">
+    <div class="directory">
+      <form class="row" id="lookup"><input aria-label="搜索客户" id="customerSearch" placeholder="客户备注或 ID" type="search"><button class="btn" aria-label="搜索"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></button></form>
+      <div id="customersList"></div>
+      <button id="moreUsers" hidden class="subtle-action">加载更多客户</button>
+    </div>
+    <div class="thread">
+      <div id="chooseUser" class="empty"><svg class="icon" aria-hidden="true"><use href="#i-messages-square"></use></svg><b>选择一位客户</b>从微信客服同步的消息会显示在这里</div>
+      <section id="chosen" hidden>
+        <div class="person">
+          <div class="line"><h2 id="clientTitle"></h2><span id="clientStatus" class="badge"></span></div>
+          <div class="row"><input id="clientNote" maxlength="100" placeholder="填写姓名、需求等客户备注" aria-label="客户备注"><button class="btn" id="saveNote">保存备注</button></div>
+          <div class="row person-actions"><button id="pullState" class="subtle-action"><svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"></use></svg>同步接待状态</button>
+            <button class="btn" id="pause"></button><button class="btn primary" id="transfer"><svg class="icon" aria-hidden="true"><use href="#i-user-round-check"></use></svg>转人工</button></div>
+        </div>
+        <div class="log" id="log"></div>
+        <p class="hint">转人工后，请在企业微信客户端接待。结束会话后，可由 AI 接待下次咨询。</p>
+      </section>
+    </div>
+  </div>
+</main>
+<main class="wrap" id="stats" hidden>
+  <div class="toolbar line"><h1>数据统计</h1><div class="row"><select id="days" aria-label="统计范围"><option value="1">今天</option><option selected value="7">近 7 天</option><option value="30">近 30 天</option><option value="0">全部</option></select><button id="refreshStats" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"></use></svg>刷新</button></div></div>
+  <div class="capacity-panel card">
+    <div class="queue-summary">
+      <div class="line"><h2>实时接待</h2><span id="queueState" class="badge">读取中</span></div>
+      <div class="bar"><i id="loadBar"></i></div>
+      <button class="subtle-action" id="editWorkers">调整并发人数 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></button>
+    </div>
+    <div class="capacity-metrics">
+      <div>处理中 / 上限<b id="occupied">—</b></div>
+      <div>等待客户<b id="waiting">—</b></div>
+      <div>最长已等<b id="oldest">—</b></div>
+      <div>等待重试<b id="retrying">—</b></div>
+    </div>
+  </div>
+  <div class="metrics" id="metrics"></div>
+  <div class="card box">
+    <div class="line"><h2>模型用量</h2><div id="totalCost"></div></div>
+    <div class="hint desc">按北京时间统计当前客服账号。费用按调用时的输入和输出单价估算，单价或用量缺失按 0 计。</div>
+    <div class="scroll"><table><thead><tr><th>模型</th><th>用途</th><th>调用次数</th><th>成功次数</th><th>输入 Token</th><th>输出 Token</th><th>估算费用</th></tr></thead><tbody id="usage"></tbody></table></div>
+    <div id="noUsage" class="empty" hidden><svg class="icon" aria-hidden="true"><use href="#i-chart-no-axes-combined"></use></svg><b>暂无模型用量</b>测试连接或发起 AI 试聊后即可查看</div>
+  </div>
+</main>
+<dialog id="docEditor" class="wide" aria-labelledby="editHeading">
+  <div class="line"><h2 id="editHeading">新建知识条目</h2><button data-close class="icon-btn" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+  <div class="fields pane">
+    <label>标题<input id="docTitle" maxlength="120" placeholder="例如 产品退换条件"></label>
+    <label>所属分类<select id="docCategory"></select></label>
+    <label class="full">正文<textarea id="docBody" maxlength="300000" placeholder="输入产品说明或粘贴常见问题"></textarea></label>
+  </div>
+  <div class="line dialog-actions"><button class="subtle-action" id="attach"><svg class="icon" aria-hidden="true"><use href="#i-files"></use></svg>从文件填入</button>
+    <input id="docFile" type="file" accept=".pdf,.docx,.xlsx,.txt,.md,.csv" hidden>
+    <button class="btn primary" id="commitDoc">保存条目</button></div>
+</dialog>
+<dialog id="advanced" class="wide" aria-labelledby="advancedTitle">
+  <div class="line"><h2 id="advancedTitle">模型参数</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+  <div class="fields pane" id="modelOptions">
+    <label>回复字数上限<input id="maxChars" type="number" min="10" max="2000"></label>
+    <label>记忆轮数（0–20）<input id="rounds" type="number" min="0" max="20"></label>
+    <label>输入单价（元 / 百万 Token）<input id="inputPrice" type="number" min="0" step="any"></label>
+    <label>输出单价（元 / 百万 Token）<input id="outputPrice" type="number" min="0" step="any"></label>
+    <p class="full hint">微信单条文本最多 2048 字节。单价用于估算模型费用，请参考服务商报价。</p>
+  </div>
+  <div class="fields pane" id="policyOptions" hidden>
+    <label>回复延迟（0–60 秒）<input id="delay" type="number" min="0" max="60"></label>
+    <label>连续消息合并（0–30 秒）<input id="merge" type="number" min="0" max="30"></label>
+    <label>接待时段（北京时间）<select id="schedule"><option value="all">全天接待</option><option value="daily">每天指定时间</option><option value="weekdays">周一至周五</option></select></label>
+    <label>接待人员 UserID<input id="agent" placeholder="留空则转入人工接待池"></label>
+    <label class="hours">开始时间<input id="start" type="time"></label><label class="hours">结束时间<input id="end" type="time"></label>
+    <label class="full hours">非服务时段回复<input id="away" maxlength="500"></label>
+    <label class="full">禁止回答的关键词（逗号分隔）<input id="banned" placeholder="如内部成本，内部折扣"></label>
+    <p class="hint full">回复延迟与合并等待同时计时。命中禁答词时使用「无法回答时的回复」。图片、语音等非文本咨询转人工。</p>
+  </div>
+  <div class="dialog-actions row"><button class="btn primary" data-close>完成设置</button></div>
+</dialog>
+<dialog id="accountDialog" aria-labelledby="accountTitle">
+  <div class="line"><h2 id="accountTitle">选择客服账号</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+  <p>连接成功，选择账号后点击「保存配置」即可生效。</p><div id="choices"></div>
+</dialog>
+<dialog id="qr" aria-labelledby="qrHeading">
+  <div class="line"><h2 id="qrHeading">微信客服二维码</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+  <img id="qrImage" alt="客户可使用微信扫一扫发起咨询">
+  <input id="link" readonly aria-label="客户咨询链接">
+  <div class="dialog-actions row"><button class="btn" id="copyLink"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>复制链接</button><a class="btn primary" id="download" download="微信客服.png"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>下载二维码</a></div>
+</dialog>
+<dialog id="connection" aria-labelledby="connectTitle">
+  <div class="line"><h2 id="connectTitle">服务状态</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+  <div id="diagnostics" class="pane"></div>
+  <div class="dialog-actions row"><button class="subtle-action" id="openRules">调整并发人数</button><button class="btn" id="checkStatus"><svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"></use></svg>刷新状态</button></div>
+</dialog>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="line">
+      <h2 id="guideTitle">接入指南</h2>
+      <button class="icon-btn" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <section id="intro">
+      <p>客户用个人微信扫码进入「微信客服」咨询。这里管理一个客服账号，员工与客户的普通私聊使用独立的会话通道。</p>
+      <h3>连接企业微信</h3>
+      <p>到「应用管理 → 微信客服 → API」授权自建应用，将服务器出口 IP 配为应用可信 IP。填写企业 ID 和应用 Secret，点击「连接并获取账号」。</p>
+      <h3>验证回调</h3>
+      <p>部署 HTTPS 服务后，填写 https://你的域名/wecom/callback。生成 Token 和加密密钥，复制后保存配置，再到企业微信后台填写同样的三项。点击「回调待验证」检查验证结果。</p>
+      <h3>测试回复</h3>
+      <p>填写模型与公司资料，添加知识条目，测试 AI 连接并在「对话预览」中试聊。设置接待时段和转人工方式。先用测试账号开启「通过 API 管理」，保存正式回复开关后，用个人微信扫描客服码验收。</p>
+      <p>接管后平台原接待规则将暂停。关闭本系统的正式回复只会停止自动处理，恢复平台接待需在企业微信后台调整账号管理方式。</p>
+      <a href="https://developer.work.weixin.qq.com/document/path/94638" target="_blank" rel="noopener noreferrer">微信客服官方接入文档 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+    </section>
+    <section id="credentials" hidden>
+      <h3>企业 ID (CorpID)</h3>
+      <p>管理员登录企业微信管理后台，在「我的企业 → 企业信息」中查看企业 ID。</p>
+      <h3>客服账号 ID (OpenKfId)</h3>
+      <p>填写企业 ID 和应用密钥，点击「连接并获取账号」后选择对应的微信客服账号，也可手动填写以 wk 开头的 ID。</p>
+      <h3>应用密钥 (Secret)</h3>
+      <p>在「应用管理 → 微信客服 → API」授权自建应用。进入应用详情，按提示查看 Secret。</p>
+      <h3>消息回调</h3>
+      <p>将消息接收服务器的 URL、Token 与 EncodingAESKey 同步配置到企业微信后台和服务端。已有密钥可直接填写，新接入可在此随机生成。保存前请复制生成的密钥到企业微信后台，保存后页面仅显示密钥状态。</p>
+      <a href="https://developer.work.weixin.qq.com/document/path/94670" target="_blank" rel="noopener noreferrer">接收消息和事件 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+    </section>
+    <section id="models" hidden>
+      <p>选择服务商可填入示例地址和模型。请以账号开通的模型名称与服务商提供的 Base URL 为准。自定义服务需兼容 OpenAI 对话接口。</p>
+      <p>系统提示词用于约定客服角色、表达方式和业务边界。实际接入时，服务端需将提示词、公司资料和客户问题一同提供给模型。</p>
+      <p>点击「测试 AI 连接」会向模型发送测试请求。试聊对话仅在选择 AI 试聊后发送给模型，预览不会联系客户。</p>
+    </section>
+    <div class="dialog-actions row"><button data-close class="btn primary">知道了</button></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmBody"></p>
+    <form method="dialog" class="row dialog-actions">
+      <button type="submit" value="cancel" class="btn" autofocus>取消</button>
+      <button type="submit" value="ok" class="btn primary" id="confirmOK">确认</button>
+    </form>
+  </dialog>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <div id="toast" role="status" hidden></div>
+  <script src="/static/controls.js"></script>
+  <script src="/static/console.js"></script>
+  <!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</body>
+</html>

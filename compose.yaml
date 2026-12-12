@@ -1,0 +1,35 @@
+name: qw-reply
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      QW_ADMIN_PASSWORD: ${QW_ADMIN_PASSWORD:?Set QW_ADMIN_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - state:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8765),timeout=2).close()"]
+      interval: 15s
+      timeout: 4s
+      retries: 3
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      QW_DOMAIN: ${QW_DOMAIN:?Set QW_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      app:
+        condition: service_healthy
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy_config:/config
+volumes:
+  state:
+  certificates:
+  caddy_config:
